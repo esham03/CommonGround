@@ -112,19 +112,22 @@ function CreateProjectFormContent() {
         <div>
           <Link
             href="/projects"
-            className="text-sm font-medium text-slate-600 hover:text-slate-900"
+            className="text-sm font-medium text-sky-300 transition-colors hover:text-sky-200"
           >
             ← Back to Projects
           </Link>
-          <h1 className="mt-2 text-2xl font-bold text-slate-900">
+          <h1
+            className="mt-2 text-2xl font-bold tracking-tight text-white"
+            style={{ fontFamily: "var(--font-display), var(--font-inter), sans-serif" }}
+          >
             Create a Project
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-slate-400">
             Link a new project to one of your teams.
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-6">
+        <div className="glass-panel rounded-3xl p-6 sm:p-8">
           {teamsError && (
             <div className="mb-4">
               <ErrorMessage
@@ -138,7 +141,7 @@ function CreateProjectFormContent() {
           {successMessage && (
             <div
               role="status"
-              className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800"
+              className="mb-4 rounded-2xl border border-emerald-400/25 bg-emerald-500/10 p-3.5 text-sm text-emerald-200 backdrop-blur-md"
             >
               {successMessage}
             </div>
@@ -154,15 +157,15 @@ function CreateProjectFormContent() {
           )}
 
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <label
                 htmlFor="project-team"
-                className="block text-sm font-medium text-slate-700"
+                className="block text-xs font-medium tracking-wide text-slate-300"
               >
                 Team
               </label>
               {teamsLoading ? (
-                <p className="text-sm text-slate-500">Loading teams...</p>
+                <p className="text-sm text-slate-400">Loading teams...</p>
               ) : (
                 <select
                   id="project-team"
@@ -170,10 +173,10 @@ function CreateProjectFormContent() {
                   onChange={(e) => setTeamId(e.target.value)}
                   disabled={isSubmitting || teams.length === 0}
                   aria-invalid={fieldErrors.teamId ? "true" : "false"}
-                  className={`w-full rounded-md border bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 ${
+                  className={`w-full rounded-xl border bg-slate-900/80 px-3.5 py-2.5 text-sm text-white backdrop-blur-md focus:outline-none focus:ring-2 ${
                     fieldErrors.teamId
-                      ? "border-red-500 focus:border-red-500 focus:ring-red-200"
-                      : "border-slate-300 focus:border-slate-900 focus:ring-slate-200"
+                      ? "border-red-400/60 focus:border-red-400 focus:ring-red-500/25"
+                      : "border-white/12 focus:border-sky-400/70 focus:ring-sky-500/20"
                   }`}
                 >
                   <option value="">Select a team</option>
@@ -185,7 +188,7 @@ function CreateProjectFormContent() {
                 </select>
               )}
               {fieldErrors.teamId && (
-                <p role="alert" className="text-xs font-medium text-red-600">
+                <p role="alert" className="text-xs font-medium text-red-400">
                   {fieldErrors.teamId}
                 </p>
               )}
@@ -203,10 +206,10 @@ function CreateProjectFormContent() {
               required
             />
 
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <label
                 htmlFor="project-description"
-                className="block text-sm font-medium text-slate-700"
+                className="block text-xs font-medium tracking-wide text-slate-300"
               >
                 Description (optional)
               </label>
@@ -217,14 +220,14 @@ function CreateProjectFormContent() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 disabled={isSubmitting}
-                className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-200"
+                className="w-full rounded-xl border border-white/12 bg-white/[0.05] px-3.5 py-2.5 text-sm text-white backdrop-blur-md placeholder:text-slate-500 transition-all focus:border-sky-400/70 focus:bg-white/[0.08] focus:outline-none focus:ring-2 focus:ring-sky-500/20"
               />
             </div>
 
             <div className="flex items-center justify-end gap-3 pt-2">
               <Link
                 href="/projects"
-                className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:bg-white/[0.11]"
               >
                 Cancel
               </Link>

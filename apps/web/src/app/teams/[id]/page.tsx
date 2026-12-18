@@ -65,7 +65,7 @@ export default function TeamDetailPage() {
       <div className="space-y-6">
         <Link
           href="/teams"
-          className="inline-block text-sm font-medium text-slate-600 hover:text-slate-900"
+          className="inline-block text-sm font-medium text-sky-300 transition-colors hover:text-sky-200"
         >
           ← Back to Teams
         </Link>
@@ -91,31 +91,34 @@ export default function TeamDetailPage() {
           />
         ) : (
           <div className="space-y-6">
-            <section className="rounded-xl border border-slate-200 bg-white p-6">
+            <section className="glass-panel rounded-3xl p-6 sm:p-8">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                  <div className="flex items-center gap-3">
-                    <h1 className="text-2xl font-bold text-slate-900">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <h1
+                      className="text-2xl font-bold tracking-tight text-white"
+                      style={{ fontFamily: "var(--font-display), var(--font-inter), sans-serif" }}
+                    >
                       {team.name}
                     </h1>
                     <RoleBadge role={team.role} />
                   </div>
-                  <p className="mt-2 text-sm text-slate-600">
+                  <p className="mt-2 text-sm text-slate-400">
                     {team.description || "No description provided."}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2.5">
                   {canCreateProjectInTeam(team.role) && (
                     <Link
                       href={`/projects/create?teamId=${team.id}`}
-                      className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+                      className="rounded-xl border border-white/20 bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 px-4 py-2 text-sm font-medium text-white shadow-[0_8px_24px_-6px_rgba(56,189,248,0.45)] hover:brightness-110"
                     >
                       New Project
                     </Link>
                   )}
                   {canManageTeam(team.role) && (
-                    <span className="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-600">
+                    <span className="inline-flex items-center rounded-xl border border-sky-400/25 bg-sky-500/10 px-3 py-2 text-xs font-medium text-sky-200">
                       Owner Controls Enabled
                     </span>
                   )}
@@ -124,25 +127,25 @@ export default function TeamDetailPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-lg font-semibold text-slate-900">Members</h2>
+              <h2 className="px-1 text-lg font-semibold text-white">Members</h2>
               {members.length === 0 ? (
                 <EmptyState
                   title="No member list available"
                   description="Team membership details will appear here once returned by the backend."
                 />
               ) : (
-                <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-                  <ul className="divide-y divide-slate-200">
+                <div className="glass-card overflow-hidden rounded-2xl">
+                  <ul className="divide-y divide-white/10">
                     {members.map((member) => (
                       <li
                         key={member.id}
-                        className="flex items-center justify-between px-5 py-3"
+                        className="flex items-center justify-between px-5 py-3.5 transition-colors hover:bg-white/[0.04]"
                       >
                         <div>
-                          <p className="text-sm font-medium text-slate-900">
+                          <p className="text-sm font-medium text-white">
                             {member.name}
                           </p>
-                          <p className="text-xs text-slate-500">
+                          <p className="text-xs text-slate-400">
                             {member.email}
                           </p>
                         </div>

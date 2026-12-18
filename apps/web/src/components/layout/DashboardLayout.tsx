@@ -10,14 +10,25 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <ProtectedRoute>
-      <div className="flex min-h-screen bg-slate-50">
-        <Sidebar
-          isOpen={sidebarOpen}
-          onClose={() => setSidebarOpen(false)}
-        />
-        <div className="flex min-w-0 flex-1 flex-col">
-          <Navbar onMenuClick={() => setSidebarOpen(true)} />
-          <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+      <div className="relative min-h-screen">
+        {/* Ambient background lighting orbs */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 overflow-hidden"
+        >
+          <div className="animate-pulse-glow absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-sky-500/10 blur-3xl" />
+          <div className="animate-pulse-glow absolute bottom-0 right-1/4 h-96 w-96 rounded-full bg-violet-600/10 blur-3xl" />
+        </div>
+
+        <div className="relative mx-auto flex min-h-screen max-w-7xl gap-5 p-3 sm:p-5 lg:p-6">
+          <Sidebar
+            isOpen={sidebarOpen}
+            onClose={() => setSidebarOpen(false)}
+          />
+          <div className="flex min-w-0 flex-1 flex-col gap-5">
+            <Navbar onMenuClick={() => setSidebarOpen(true)} />
+            <main className="animate-fade-in-up flex-1 pb-6">{children}</main>
+          </div>
         </div>
       </div>
     </ProtectedRoute>

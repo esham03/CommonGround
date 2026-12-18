@@ -106,22 +106,33 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
-      <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-12">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div className="animate-float-slow absolute -top-24 right-1/3 h-80 w-80 rounded-full bg-violet-600/20 blur-3xl" />
+        <div className="animate-pulse-glow absolute bottom-0 left-1/4 h-80 w-80 rounded-full bg-sky-500/20 blur-3xl" />
+      </div>
+
+      <div className="glass-panel animate-fade-in-up relative w-full max-w-md rounded-3xl p-8">
         <div className="mb-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-900"
+            className="inline-flex items-center gap-2.5 text-sm font-semibold text-white"
           >
-            <span className="flex h-6 w-6 items-center justify-center rounded bg-slate-900 text-xs font-bold text-white">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-sky-400 via-blue-500 to-violet-600 text-xs font-bold text-white shadow-[0_0_14px_rgba(56,189,248,0.45)]">
               CG
             </span>
             CommonGround
           </Link>
-          <h1 className="mt-4 text-2xl font-bold text-slate-900">
+          <h1
+            className="mt-5 text-2xl font-bold tracking-tight text-white"
+            style={{ fontFamily: "var(--font-display), var(--font-inter), sans-serif" }}
+          >
             Create your CommonGround account
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-slate-400">
             Join your team and start aligning on projects.
           </p>
         </div>
@@ -129,7 +140,7 @@ export default function RegisterPage() {
         {successMessage && (
           <div
             role="status"
-            className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800"
+            className="mb-4 rounded-2xl border border-emerald-400/25 bg-emerald-500/10 p-3.5 text-sm text-emerald-200 backdrop-blur-md"
           >
             {successMessage}
           </div>
@@ -198,17 +209,17 @@ export default function RegisterPage() {
           <Button
             type="submit"
             isLoading={isSubmitting}
-            className="w-full"
+            className="mt-2 w-full"
           >
             {isSubmitting ? "Creating account..." : "Create Account"}
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-600">
+        <p className="mt-6 text-center text-sm text-slate-400">
           Already have an account?{" "}
           <Link
             href="/login"
-            className="font-medium text-slate-900 underline underline-offset-4 hover:text-slate-700"
+            className="font-medium text-sky-300 underline decoration-sky-400/40 underline-offset-4 transition-colors hover:text-sky-200"
           >
             Sign in
           </Link>

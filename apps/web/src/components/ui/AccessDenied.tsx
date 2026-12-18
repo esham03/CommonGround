@@ -17,14 +17,14 @@ export function AccessDenied({
   return (
     <div
       role="alert"
-      className="rounded-xl border border-amber-200 bg-amber-50 p-6 text-amber-950"
+      className="rounded-2xl border border-amber-400/25 bg-amber-500/10 p-6 text-amber-100 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
     >
-      <h2 className="text-lg font-semibold">{title}</h2>
-      <p className="mt-1 text-sm text-amber-800">{message}</p>
+      <h2 className="text-lg font-semibold text-amber-200">{title}</h2>
+      <p className="mt-1 text-sm text-amber-200/80">{message}</p>
       <div className="mt-4">
         <Link
           href={backHref}
-          className="inline-flex items-center rounded-md border border-amber-300 bg-white px-4 py-2 text-sm font-medium text-amber-900 hover:bg-amber-100"
+          className="inline-flex items-center rounded-xl border border-amber-300/30 bg-white/[0.08] px-4 py-2 text-sm font-medium text-amber-100 transition-colors hover:bg-white/[0.14]"
         >
           {backLabel}
         </Link>

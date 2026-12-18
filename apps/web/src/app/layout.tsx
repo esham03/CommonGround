@@ -3,8 +3,9 @@ import "./globals.css";
 import { AuthProvider } from "@/lib/AuthContext";
 
 export const metadata: Metadata = {
-  title: "CommonGround",
-  description: "AI-powered project alignment and collaboration platform",
+  title: "CommonGround — AI Project Alignment & Collaboration",
+  description:
+    "Futuristic AI-powered project alignment, team orchestration, and collaborative workspace.",
 };
 
 export default function RootLayout({
@@ -13,8 +14,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-slate-50 text-slate-900 antialiased">
+    <html lang="en" className="dark">
+      <body className="liquid-canvas min-h-screen text-slate-50 antialiased selection:bg-sky-500/30 selection:text-sky-100">
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>

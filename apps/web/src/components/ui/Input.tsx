@@ -18,10 +18,10 @@ export function Input({
   const inputId = id ?? label.toLowerCase().replace(/\s+/g, "-");
 
   return (
-    <div className="space-y-1">
+    <div className="space-y-1.5">
       <label
         htmlFor={inputId}
-        className="block text-sm font-medium text-slate-700"
+        className="block text-xs font-medium tracking-wide text-slate-300"
       >
         {label}
       </label>
@@ -31,15 +31,15 @@ export function Input({
         aria-describedby={
           error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined
         }
-        className={`w-full rounded-md border bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-offset-0 ${
+        className={`w-full rounded-xl border bg-white/[0.05] px-3.5 py-2.5 text-sm text-white backdrop-blur-md placeholder:text-slate-500 transition-all duration-200 focus:bg-white/[0.08] focus:outline-none focus:ring-2 ${
           error
-            ? "border-red-500 focus:border-red-500 focus:ring-red-200"
-            : "border-slate-300 focus:border-slate-900 focus:ring-slate-200"
-        } disabled:bg-slate-50 disabled:text-slate-500 ${className}`}
+            ? "border-red-400/60 focus:border-red-400 focus:ring-red-500/25"
+            : "border-white/12 focus:border-sky-400/70 focus:ring-sky-500/20"
+        } disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
         {...props}
       />
       {hint && !error && (
-        <p id={`${inputId}-hint`} className="text-xs text-slate-500">
+        <p id={`${inputId}-hint`} className="text-xs text-slate-400">
           {hint}
         </p>
       )}
@@ -47,7 +47,7 @@ export function Input({
         <p
           id={`${inputId}-error`}
           role="alert"
-          className="text-xs font-medium text-red-600"
+          className="text-xs font-medium text-red-400"
         >
           {error}
         </p>

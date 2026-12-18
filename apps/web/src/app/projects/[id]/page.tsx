@@ -65,7 +65,7 @@ export default function ProjectDetailPage() {
       <div className="space-y-6">
         <Link
           href="/projects"
-          className="inline-block text-sm font-medium text-slate-600 hover:text-slate-900"
+          className="inline-block text-sm font-medium text-sky-300 transition-colors hover:text-sky-200"
         >
           ← Back to Projects
         </Link>
@@ -91,33 +91,36 @@ export default function ProjectDetailPage() {
           />
         ) : (
           <div className="space-y-6">
-            <section className="rounded-xl border border-slate-200 bg-white p-6">
+            <section className="glass-panel rounded-3xl p-6 sm:p-8">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                  <div className="flex items-center gap-3">
-                    <h1 className="text-2xl font-bold text-slate-900">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <h1
+                      className="text-2xl font-bold tracking-tight text-white"
+                      style={{ fontFamily: "var(--font-display), var(--font-inter), sans-serif" }}
+                    >
                       {project.name}
                     </h1>
                     <RoleBadge role={project.role} />
                   </div>
                   {project.team_id && (
-                    <p className="mt-1 text-xs font-medium text-slate-500">
+                    <p className="mt-1.5 text-xs font-medium text-slate-400">
                       Team:{" "}
                       <Link
                         href={`/teams/${project.team_id}`}
-                        className="underline hover:text-slate-800"
+                        className="text-sky-300 underline decoration-sky-400/40 underline-offset-4 hover:text-sky-200"
                       >
                         {project.team_name || `#${project.team_id}`}
                       </Link>
                     </p>
                   )}
-                  <p className="mt-2 text-sm text-slate-600">
+                  <p className="mt-2.5 text-sm text-slate-300">
                     {project.description || "No description provided."}
                   </p>
                 </div>
 
                 {canEditResource(project.role) && (
-                  <span className="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-600">
+                  <span className="inline-flex items-center rounded-xl border border-sky-400/25 bg-sky-500/10 px-3 py-2 text-xs font-medium text-sky-200">
                     Edit Permissions Enabled
                   </span>
                 )}
@@ -125,7 +128,7 @@ export default function ProjectDetailPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-lg font-semibold text-slate-900">
+              <h2 className="px-1 text-lg font-semibold text-white">
                 Project Members
               </h2>
               {members.length === 0 ? (
@@ -134,18 +137,18 @@ export default function ProjectDetailPage() {
                   description="Project membership details will appear here once returned by the backend."
                 />
               ) : (
-                <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-                  <ul className="divide-y divide-slate-200">
+                <div className="glass-card overflow-hidden rounded-2xl">
+                  <ul className="divide-y divide-white/10">
                     {members.map((member) => (
                       <li
                         key={member.id}
-                        className="flex items-center justify-between px-5 py-3"
+                        className="flex items-center justify-between px-5 py-3.5 transition-colors hover:bg-white/[0.04]"
                       >
                         <div>
-                          <p className="text-sm font-medium text-slate-900">
+                          <p className="text-sm font-medium text-white">
                             {member.name}
                           </p>
-                          <p className="text-xs text-slate-500">
+                          <p className="text-xs text-slate-400">
                             {member.email}
                           </p>
                         </div>

@@ -95,26 +95,33 @@ export default function DashboardPage() {
   return (
     <DashboardLayout>
       <div className="space-y-8">
-        <section className="rounded-xl border border-slate-200 bg-white p-6">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <section className="glass-panel rounded-3xl p-6 sm:p-8">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-slate-900">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-xs font-medium text-sky-200">
+                <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
+                <span>CommonGround Workspace</span>
+              </div>
+              <h1
+                className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl"
+                style={{ fontFamily: "var(--font-display), var(--font-inter), sans-serif" }}
+              >
                 Welcome back{user ? `, ${user.name}` : ""}
               </h1>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1.5 text-sm text-slate-400">
                 Manage your CommonGround teams and projects from your workspace.
               </p>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-3">
               <Link
                 href="/teams/create"
-                className="inline-flex items-center rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="inline-flex items-center rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-sm font-medium text-slate-100 backdrop-blur-md transition-all hover:border-white/25 hover:bg-white/[0.11]"
               >
                 New Team
               </Link>
               <Link
                 href="/projects/create"
-                className="inline-flex items-center rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+                className="inline-flex items-center rounded-xl border border-white/20 bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 px-4 py-2.5 text-sm font-medium text-white shadow-[0_8px_24px_-6px_rgba(56,189,248,0.45)] transition-all hover:brightness-110"
               >
                 New Project
               </Link>
@@ -125,13 +132,13 @@ export default function DashboardPage() {
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Teams Overview */}
           <section className="space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-slate-900">Teams</h2>
+            <div className="flex items-center justify-between px-1">
+              <h2 className="text-lg font-semibold text-white">Teams</h2>
               <Link
                 href="/teams"
-                className="text-sm font-medium text-slate-600 hover:text-slate-900"
+                className="text-xs font-medium text-sky-300 transition-colors hover:text-sky-200"
               >
-                View all
+                View all →
               </Link>
             </div>
 
@@ -145,7 +152,7 @@ export default function DashboardPage() {
                   action={
                     <Link
                       href="/teams"
-                      className="text-sm font-medium text-slate-900 underline"
+                      className="text-sm font-medium text-sky-300 underline decoration-sky-400/40 underline-offset-4 hover:text-sky-200"
                     >
                       Open Teams workspace
                     </Link>
@@ -165,7 +172,7 @@ export default function DashboardPage() {
                 action={
                   <Link
                     href="/teams/create"
-                    className="inline-flex items-center rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+                    className="inline-flex items-center rounded-xl border border-white/20 bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 px-4 py-2 text-sm font-medium text-white shadow-[0_8px_24px_-6px_rgba(56,189,248,0.45)] hover:brightness-110"
                   >
                     Create Team
                   </Link>
@@ -177,14 +184,14 @@ export default function DashboardPage() {
                   <li key={team.id}>
                     <Link
                       href={`/teams/${team.id}`}
-                      className="flex items-center justify-between rounded-lg border border-slate-200 bg-white p-4 transition-colors hover:border-slate-300 hover:bg-slate-50"
+                      className="glass-card glass-card-interactive flex items-center justify-between rounded-2xl p-4"
                     >
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-slate-900">
+                        <p className="truncate text-sm font-semibold text-white">
                           {team.name}
                         </p>
                         {team.description && (
-                          <p className="mt-0.5 truncate text-xs text-slate-500">
+                          <p className="mt-0.5 truncate text-xs text-slate-400">
                             {team.description}
                           </p>
                         )}
@@ -199,15 +206,13 @@ export default function DashboardPage() {
 
           {/* Projects Overview */}
           <section className="space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-slate-900">
-                Projects
-              </h2>
+            <div className="flex items-center justify-between px-1">
+              <h2 className="text-lg font-semibold text-white">Projects</h2>
               <Link
                 href="/projects"
-                className="text-sm font-medium text-slate-600 hover:text-slate-900"
+                className="text-xs font-medium text-sky-300 transition-colors hover:text-sky-200"
               >
-                View all
+                View all →
               </Link>
             </div>
 
@@ -221,7 +226,7 @@ export default function DashboardPage() {
                   action={
                     <Link
                       href="/projects"
-                      className="text-sm font-medium text-slate-900 underline"
+                      className="text-sm font-medium text-sky-300 underline decoration-sky-400/40 underline-offset-4 hover:text-sky-200"
                     >
                       Open Projects workspace
                     </Link>
@@ -241,7 +246,7 @@ export default function DashboardPage() {
                 action={
                   <Link
                     href="/projects/create"
-                    className="inline-flex items-center rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+                    className="inline-flex items-center rounded-xl border border-white/20 bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 px-4 py-2 text-sm font-medium text-white shadow-[0_8px_24px_-6px_rgba(56,189,248,0.45)] hover:brightness-110"
                   >
                     Create Project
                   </Link>
@@ -253,14 +258,14 @@ export default function DashboardPage() {
                   <li key={project.id}>
                     <Link
                       href={`/projects/${project.id}`}
-                      className="flex items-center justify-between rounded-lg border border-slate-200 bg-white p-4 transition-colors hover:border-slate-300 hover:bg-slate-50"
+                      className="glass-card glass-card-interactive flex items-center justify-between rounded-2xl p-4"
                     >
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-slate-900">
+                        <p className="truncate text-sm font-semibold text-white">
                           {project.name}
                         </p>
                         {project.description && (
-                          <p className="mt-0.5 truncate text-xs text-slate-500">
+                          <p className="mt-0.5 truncate text-xs text-slate-400">
                             {project.description}
                           </p>
                         )}

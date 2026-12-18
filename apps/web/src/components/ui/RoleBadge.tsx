@@ -3,10 +3,11 @@ import type { Role } from "@/types/auth";
 import { ROLE_LABELS } from "@/lib/permissions";
 
 const ROLE_STYLES: Record<Role, string> = {
-  owner: "bg-slate-900 text-white",
-  editor: "bg-blue-100 text-blue-800",
-  member: "bg-emerald-100 text-emerald-800",
-  viewer: "bg-slate-100 text-slate-700",
+  owner:
+    "border-sky-400/35 bg-gradient-to-r from-sky-500/25 to-violet-500/25 text-sky-200",
+  editor: "border-cyan-400/30 bg-cyan-500/15 text-cyan-200",
+  member: "border-emerald-400/30 bg-emerald-500/15 text-emerald-200",
+  viewer: "border-white/15 bg-white/[0.07] text-slate-300",
 };
 
 export function RoleBadge({ role }: { role?: Role }) {
@@ -15,7 +16,7 @@ export function RoleBadge({ role }: { role?: Role }) {
   }
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${ROLE_STYLES[role]}`}
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium backdrop-blur-sm ${ROLE_STYLES[role]}`}
     >
       {ROLE_LABELS[role]}
     </span>
