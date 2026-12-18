@@ -65,7 +65,7 @@ export default function ProjectDetailPage() {
       <div className="space-y-6">
         <Link
           href="/projects"
-          className="inline-block text-sm font-medium text-sky-300 transition-colors hover:text-sky-200"
+          className="inline-block text-sm font-medium text-[#8ED4F7] transition-colors hover:text-[#D4F0FF]"
         >
           ← Back to Projects
         </Link>
@@ -108,7 +108,7 @@ export default function ProjectDetailPage() {
                       Team:{" "}
                       <Link
                         href={`/teams/${project.team_id}`}
-                        className="text-sky-300 underline decoration-sky-400/40 underline-offset-4 hover:text-sky-200"
+                        className="text-[#8ED4F7] underline decoration-[#58B0E6]/45 underline-offset-4 hover:text-[#D4F0FF]"
                       >
                         {project.team_name || `#${project.team_id}`}
                       </Link>
@@ -120,7 +120,7 @@ export default function ProjectDetailPage() {
                 </div>
 
                 {canEditResource(project.role) && (
-                  <span className="inline-flex items-center rounded-xl border border-sky-400/25 bg-sky-500/10 px-3 py-2 text-xs font-medium text-sky-200">
+                  <span className="inline-flex items-center rounded-xl border border-[#58B0E6]/35 bg-[#58B0E6]/15 px-3 py-2 text-xs font-medium text-[#D4F0FF]">
                     Edit Permissions Enabled
                   </span>
                 )}

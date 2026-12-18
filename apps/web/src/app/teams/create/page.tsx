@@ -73,7 +73,7 @@ export default function CreateTeamPage() {
         <div>
           <Link
             href="/teams"
-            className="text-sm font-medium text-sky-300 transition-colors hover:text-sky-200"
+            className="text-sm font-medium text-[#8ED4F7] transition-colors hover:text-[#D4F0FF]"
           >
             ← Back to Teams
           </Link>
@@ -134,7 +134,7 @@ export default function CreateTeamPage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 disabled={isSubmitting}
-                className="w-full rounded-xl border border-white/12 bg-white/[0.05] px-3.5 py-2.5 text-sm text-white backdrop-blur-md placeholder:text-slate-500 transition-all focus:border-sky-400/70 focus:bg-white/[0.08] focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+                className="w-full rounded-xl border border-[#D4F0FF]/15 bg-[#D4F0FF]/[0.05] px-3.5 py-2.5 text-sm text-white backdrop-blur-md placeholder:text-slate-400/70 transition-all focus:border-[#58B0E6]/80 focus:bg-[#D4F0FF]/[0.09] focus:outline-none focus:ring-2 focus:ring-[#58B0E6]/25"
               />
             </div>
 

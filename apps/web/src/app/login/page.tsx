@@ -90,8 +90,8 @@ function LoginFormContent() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        <div className="animate-float-slow absolute -top-24 left-1/3 h-80 w-80 rounded-full bg-sky-500/20 blur-3xl" />
-        <div className="animate-pulse-glow absolute bottom-0 right-1/4 h-80 w-80 rounded-full bg-violet-600/20 blur-3xl" />
+        <div className="animate-float-slow absolute -top-24 left-1/3 h-80 w-80 rounded-full bg-[#58B0E6]/20 blur-3xl" />
+        <div className="animate-pulse-glow absolute bottom-0 right-1/4 h-80 w-80 rounded-full bg-[#E11D48]/15 blur-3xl" />
       </div>
 
       <div className="glass-panel animate-fade-in-up relative w-full max-w-md rounded-3xl p-8">
@@ -100,7 +100,7 @@ function LoginFormContent() {
             href="/"
             className="inline-flex items-center gap-2.5 text-sm font-semibold text-white"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-sky-400 via-blue-500 to-violet-600 text-xs font-bold text-white shadow-[0_0_14px_rgba(56,189,248,0.45)]">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#58B0E6] via-[#4F8F2D] to-[#E11D48] text-xs font-bold text-white shadow-[0_0_14px_rgba(88,176,230,0.45)]">
               CG
             </span>
             CommonGround
@@ -111,7 +111,7 @@ function LoginFormContent() {
           >
             Login to CommonGround
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-[#8ED4F7]/75">
             Enter your credentials to access your workspace.
           </p>
         </div>
@@ -119,7 +119,7 @@ function LoginFormContent() {
         {justRegistered && !submitError && (
           <div
             role="status"
-            className="mb-4 rounded-2xl border border-emerald-400/25 bg-emerald-500/10 p-3.5 text-sm text-emerald-200 backdrop-blur-md"
+            className="mb-4 rounded-2xl border border-[#4F8F2D]/40 bg-[#1B4D2E]/35 p-3.5 text-sm text-emerald-100 backdrop-blur-md"
           >
             Account created successfully. Please sign in with your credentials.
           </div>
@@ -167,11 +167,11 @@ function LoginFormContent() {
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-400">
+        <p className="mt-6 text-center text-sm text-slate-300/80">
           Don&apos;t have an account?{" "}
           <Link
             href="/register"
-            className="font-medium text-sky-300 underline decoration-sky-400/40 underline-offset-4 transition-colors hover:text-sky-200"
+            className="font-medium text-[#8ED4F7] underline decoration-[#58B0E6]/45 underline-offset-4 transition-colors hover:text-[#D4F0FF]"
           >
             Create one
           </Link>

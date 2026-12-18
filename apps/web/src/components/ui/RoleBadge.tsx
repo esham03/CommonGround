@@ -4,10 +4,13 @@ import { ROLE_LABELS } from "@/lib/permissions";
 
 const ROLE_STYLES: Record<Role, string> = {
   owner:
-    "border-sky-400/35 bg-gradient-to-r from-sky-500/25 to-violet-500/25 text-sky-200",
-  editor: "border-cyan-400/30 bg-cyan-500/15 text-cyan-200",
-  member: "border-emerald-400/30 bg-emerald-500/15 text-emerald-200",
-  viewer: "border-white/15 bg-white/[0.07] text-slate-300",
+    "border-[#E11D48]/45 bg-gradient-to-r from-[#E11D48]/25 to-[#8B0022]/35 text-rose-100",
+  editor:
+    "border-[#58B0E6]/40 bg-[#58B0E6]/20 text-[#D4F0FF]",
+  member:
+    "border-[#4F8F2D]/45 bg-[#1B4D2E]/50 text-emerald-100",
+  viewer:
+    "border-[#8ED4F7]/25 bg-[#D4F0FF]/10 text-[#8ED4F7]",
 };
 
 export function RoleBadge({ role }: { role?: Role }) {

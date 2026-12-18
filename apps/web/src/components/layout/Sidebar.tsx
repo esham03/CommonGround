@@ -25,16 +25,16 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
 
   const navContent = (
     <div className="glass-panel flex h-full flex-col rounded-2xl">
-      <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
+      <div className="flex h-16 items-center justify-between border-b border-[#D4F0FF]/10 px-5">
         <Link
           href="/dashboard"
           className="flex items-center gap-2.5 text-base font-bold tracking-tight text-white"
           onClick={onClose}
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 via-blue-500 to-violet-600 text-xs font-bold text-white shadow-[0_0_18px_rgba(56,189,248,0.45)]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#58B0E6] via-[#4F8F2D] to-[#E11D48] text-xs font-bold text-white shadow-[0_0_18px_rgba(88,176,230,0.45)]">
             CG
           </span>
-          <span className="bg-gradient-to-r from-white via-slate-100 to-slate-300 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#D4F0FF] via-[#8ED4F7] to-white bg-clip-text text-transparent">
             CommonGround
           </span>
         </Link>
@@ -42,7 +42,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
           type="button"
           onClick={onClose}
           aria-label="Close navigation menu"
-          className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-white/[0.08] hover:text-white lg:hidden"
+          className="rounded-lg p-1.5 text-slate-300 transition-colors hover:bg-[#D4F0FF]/10 hover:text-white lg:hidden"
         >
           ✕
         </button>
@@ -59,25 +59,25 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
               onClick={onClose}
               className={`group flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all duration-200 ${
                 isActive
-                  ? "border border-white/20 bg-gradient-to-r from-sky-500/20 via-blue-500/15 to-violet-500/20 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
-                  : "border border-transparent text-slate-400 hover:border-white/10 hover:bg-white/[0.05] hover:text-white"
+                  ? "border border-[#8ED4F7]/30 bg-gradient-to-r from-[#58B0E6]/25 via-[#1B4D2E]/30 to-[#8B0022]/20 text-white shadow-[inset_0_1px_0_rgba(212,240,255,0.2)]"
+                  : "border border-transparent text-slate-300/80 hover:border-[#D4F0FF]/15 hover:bg-[#D4F0FF]/[0.06] hover:text-[#D4F0FF]"
               }`}
             >
               <span>{item.label}</span>
               {isActive && (
-                <span className="h-1.5 w-1.5 rounded-full bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.9)]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#8ED4F7] shadow-[0_0_8px_rgba(142,212,247,0.9)]" />
               )}
             </Link>
           );
         })}
       </nav>
 
-      <div className="m-3 rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+      <div className="m-3 rounded-xl border border-[#4F8F2D]/30 bg-[#1B4D2E]/30 p-3.5">
         <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
-          <p className="text-xs font-medium text-slate-200">Phase 1 Workspace</p>
+          <span className="h-2 w-2 rounded-full bg-[#4F8F2D] shadow-[0_0_8px_rgba(79,143,45,0.9)]" />
+          <p className="text-xs font-medium text-[#D4F0FF]">Phase 1 Workspace</p>
         </div>
-        <p className="mt-1 text-xs text-slate-400">
+        <p className="mt-1 text-xs text-[#8ED4F7]/75">
           AI Alignment &amp; Collaboration
         </p>
       </div>
@@ -86,14 +86,12 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
 
   return (
     <>
-      {/* Desktop floating sidebar */}
       <aside className="hidden w-64 shrink-0 lg:block">{navContent}</aside>
 
-      {/* Mobile drawer */}
       {isOpen && (
         <div className="fixed inset-0 z-50 flex p-3 lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#060b10]/75 backdrop-blur-sm"
             onClick={onClose}
             aria-hidden="true"
           />

@@ -65,7 +65,7 @@ export default function TeamDetailPage() {
       <div className="space-y-6">
         <Link
           href="/teams"
-          className="inline-block text-sm font-medium text-sky-300 transition-colors hover:text-sky-200"
+          className="inline-block text-sm font-medium text-[#8ED4F7] transition-colors hover:text-[#D4F0FF]"
         >
           ← Back to Teams
         </Link>
@@ -112,13 +112,13 @@ export default function TeamDetailPage() {
                   {canCreateProjectInTeam(team.role) && (
                     <Link
                       href={`/projects/create?teamId=${team.id}`}
-                      className="rounded-xl border border-white/20 bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 px-4 py-2 text-sm font-medium text-white shadow-[0_8px_24px_-6px_rgba(56,189,248,0.45)] hover:brightness-110"
+                      className="rounded-xl border border-[#8ED4F7]/35 bg-gradient-to-r from-[#58B0E6] via-[#3d98d1] to-[#1B4D2E] px-4 py-2 text-sm font-medium text-white shadow-[0_8px_24px_-6px_rgba(88,176,230,0.45)] hover:brightness-110"
                     >
                       New Project
                     </Link>
                   )}
                   {canManageTeam(team.role) && (
-                    <span className="inline-flex items-center rounded-xl border border-sky-400/25 bg-sky-500/10 px-3 py-2 text-xs font-medium text-sky-200">
+                    <span className="inline-flex items-center rounded-xl border border-[#E11D48]/35 bg-[#8B0022]/30 px-3 py-2 text-xs font-medium text-rose-100">
                       Owner Controls Enabled
                     </span>
                   )}

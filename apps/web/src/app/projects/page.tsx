@@ -60,7 +60,7 @@ export default function ProjectsPage() {
           </div>
           <Link
             href="/projects/create"
-            className="inline-flex items-center justify-center rounded-xl border border-white/20 bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 px-4 py-2.5 text-sm font-medium text-white shadow-[0_8px_24px_-6px_rgba(56,189,248,0.45)] transition-all hover:brightness-110"
+            className="inline-flex items-center justify-center rounded-xl border border-[#8ED4F7]/35 bg-gradient-to-r from-[#58B0E6] via-[#3d98d1] to-[#1B4D2E] px-4 py-2.5 text-sm font-medium text-white shadow-[0_8px_24px_-6px_rgba(88,176,230,0.45)] transition-all hover:brightness-110"
           >
             Create Project
           </Link>
@@ -105,7 +105,7 @@ export default function ProjectsPage() {
                     <RoleBadge role={project.role} />
                   </div>
                   {project.team_name && (
-                    <p className="mt-1 text-xs font-medium text-sky-300/90">
+                    <p className="mt-1 text-xs font-medium text-[#8ED4F7]/90">
                       Team: {project.team_name}
                     </p>
                   )}
@@ -113,7 +113,7 @@ export default function ProjectsPage() {
                     {project.description || "No description provided."}
                   </p>
                 </div>
-                <span className="mt-4 text-xs font-medium text-sky-300">
+                <span className="mt-4 text-xs font-medium text-[#8ED4F7]">
                   View project details →
                 </span>
               </Link>

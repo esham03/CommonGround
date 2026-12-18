@@ -98,8 +98,8 @@ export default function DashboardPage() {
         <section className="glass-panel rounded-3xl p-6 sm:p-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-xs font-medium text-sky-200">
-                <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#8ED4F7]/25 bg-[#D4F0FF]/[0.07] px-3 py-1 text-xs font-medium text-[#D4F0FF]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#4F8F2D]" />
                 <span>CommonGround Workspace</span>
               </div>
               <h1
@@ -115,13 +115,13 @@ export default function DashboardPage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/teams/create"
-                className="inline-flex items-center rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-sm font-medium text-slate-100 backdrop-blur-md transition-all hover:border-white/25 hover:bg-white/[0.11]"
+                className="inline-flex items-center rounded-xl border border-[#D4F0FF]/20 bg-[#D4F0FF]/[0.07] px-4 py-2.5 text-sm font-medium text-[#D4F0FF] backdrop-blur-md transition-all hover:border-[#8ED4F7]/40 hover:bg-[#D4F0FF]/[0.13]"
               >
                 New Team
               </Link>
               <Link
                 href="/projects/create"
-                className="inline-flex items-center rounded-xl border border-white/20 bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 px-4 py-2.5 text-sm font-medium text-white shadow-[0_8px_24px_-6px_rgba(56,189,248,0.45)] transition-all hover:brightness-110"
+                className="inline-flex items-center rounded-xl border border-[#8ED4F7]/35 bg-gradient-to-r from-[#58B0E6] via-[#3d98d1] to-[#1B4D2E] px-4 py-2.5 text-sm font-medium text-white shadow-[0_8px_24px_-6px_rgba(88,176,230,0.45)] transition-all hover:brightness-110"
               >
                 New Project
               </Link>
@@ -136,7 +136,7 @@ export default function DashboardPage() {
               <h2 className="text-lg font-semibold text-white">Teams</h2>
               <Link
                 href="/teams"
-                className="text-xs font-medium text-sky-300 transition-colors hover:text-sky-200"
+                className="text-xs font-medium text-[#8ED4F7] transition-colors hover:text-[#D4F0FF]"
               >
                 View all →
               </Link>
@@ -210,7 +210,7 @@ export default function DashboardPage() {
               <h2 className="text-lg font-semibold text-white">Projects</h2>
               <Link
                 href="/projects"
-                className="text-xs font-medium text-sky-300 transition-colors hover:text-sky-200"
+                className="text-xs font-medium text-[#8ED4F7] transition-colors hover:text-[#D4F0FF]"
               >
                 View all →
               </Link>
