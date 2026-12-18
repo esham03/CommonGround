@@ -1,20 +1,58 @@
 "use client";
 
 import React, { Suspense, useEffect, useState } from "react";
-import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useRouter, useSearchParams } from "next/navigation";
 import { isApiError } from "@/lib/api";
 import { useAuth } from "@/lib/AuthContext";
-import { Button } from "@/components/ui/Button";
-import { ErrorMessage } from "@/components/ui/ErrorMessage";
-import { Input } from "@/components/ui/Input";
 import { Loading } from "@/components/ui/Loading";
+import {
+  LoginPanel,
+  type LoginFormErrors,
+} from "@/components/login-3d/LoginPanel";
+import type { ArrivalScenePhase } from "@/components/login-3d/types";
+import {
+  isWebGLAvailable,
+  WebGLErrorBoundary,
+} from "@/components/login-3d/WebGLErrorBoundary";
+
+const ScooterArrivalCanvas = dynamic(
+  () =>
+    import("@/components/login-3d/ScooterArrivalCanvas").then(
+      (mod) => mod.ScooterArrivalCanvas
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-full w-full items-center justify-center bg-[#060b10]/60">
+        <p className="text-xs font-medium tracking-wider text-[#8ED4F7]/70 uppercase">
+          Loading 3D Scene...
+        </p>
+      </div>
+    ),
+  }
+);
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-interface LoginFormErrors {
-  email?: string;
-  password?: string;
+const PHASE_LABELS: Record<ArrivalScenePhase, string> = {
+  arrival: "Scene 1 · Arriving",
+  parking: "Scene 2 · Parking Scooter",
+  reveal: "Scene 3 · Unlocking Portal",
+  interactive: "Scene 4 · Ready",
+};
+
+function AmbientFallbackBackdrop() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+    >
+      <div className="animate-float-slow absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-[#58B0E6]/20 blur-3xl" />
+      <div className="animate-pulse-glow absolute top-1/3 right-1/4 h-80 w-80 rounded-full bg-[#E11D48]/18 blur-3xl" />
+      <div className="animate-float-slow absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-[#1B4D2E]/30 blur-3xl" />
+    </div>
+  );
 }
 
 function LoginFormContent() {
@@ -24,11 +62,21 @@ function LoginFormContent() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [rememberMe, setRememberMe] = useState(true);
   const [fieldErrors, setFieldErrors] = useState<LoginFormErrors>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const [webglSupported, setWebglSupported] = useState(false);
+  const [scenePhase, setScenePhase] = useState<ArrivalScenePhase>("arrival");
+  const [revealProgress, setRevealProgress] = useState(0);
+  const [timelineEpoch, setTimelineEpoch] = useState(0);
+
   const justRegistered = searchParams.get("registered") === "1";
+
+  useEffect(() => {
+    setWebglSupported(isWebGLAvailable());
+  }, []);
 
   useEffect(() => {
     if (!authLoading && isAuthenticated) {
@@ -85,97 +133,79 @@ function LoginFormContent() {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-12">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-      >
-        <div className="animate-float-slow absolute -top-24 left-1/3 h-80 w-80 rounded-full bg-[#58B0E6]/20 blur-3xl" />
-        <div className="animate-pulse-glow absolute bottom-0 right-1/4 h-80 w-80 rounded-full bg-[#E11D48]/15 blur-3xl" />
+    <main className="relative min-h-screen w-full overflow-hidden">
+      {/* Full-bleed 3D Scooter Arrival Stage (with WebGL fallback) */}
+      <div className="absolute inset-0">
+        {webglSupported ? (
+          <WebGLErrorBoundary fallback={<AmbientFallbackBackdrop />}>
+            <ScooterArrivalCanvas
+              timelineEpoch={timelineEpoch}
+              onPhaseChange={setScenePhase}
+              onRevealProgress={setRevealProgress}
+            />
+          </WebGLErrorBoundary>
+        ) : (
+          <AmbientFallbackBackdrop />
+        )}
       </div>
 
-      <div className="glass-panel animate-fade-in-up relative w-full max-w-md rounded-3xl p-8">
-        <div className="mb-6">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2.5 text-sm font-semibold text-white"
-          >
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#58B0E6] via-[#4F8F2D] to-[#E11D48] text-xs font-bold text-white shadow-[0_0_14px_rgba(88,176,230,0.45)]">
-              CG
+      {/* Subtle gradient scrim on the right so Liquid Glass text always has crisp contrast */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-[#060b10]/25 to-[#060b10]/75"
+      />
+
+      {/* Foreground interactive layer */}
+      <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col justify-between px-4 py-6 sm:px-6 lg:px-10">
+        {/* Top bar: Scene phase indicator + Replay */}
+        <div className="flex items-center justify-between">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#8ED4F7]/25 bg-[#060b10]/65 px-3.5 py-1.5 text-xs font-medium text-[#D4F0FF] backdrop-blur-md">
+            <span className="h-2 w-2 rounded-full bg-[#4F8F2D] shadow-[0_0_8px_rgba(79,143,45,0.9)]" />
+            <span>
+              {webglSupported
+                ? PHASE_LABELS[scenePhase]
+                : "CommonGround · Secure Portal"}
             </span>
-            CommonGround
-          </Link>
-          <h1
-            className="mt-5 text-2xl font-bold tracking-tight text-white"
-            style={{ fontFamily: "var(--font-display), var(--font-inter), sans-serif" }}
-          >
-            Login to CommonGround
-          </h1>
-          <p className="mt-1 text-sm text-[#8ED4F7]/75">
-            Enter your credentials to access your workspace.
-          </p>
+          </div>
+
+          {webglSupported && (
+            <button
+              type="button"
+              onClick={() => {
+                setScenePhase("arrival");
+                setRevealProgress(0);
+                setTimelineEpoch((prev) => prev + 1);
+              }}
+              className="rounded-full border border-[#D4F0FF]/20 bg-[#060b10]/65 px-3.5 py-1.5 text-xs font-medium text-[#8ED4F7] backdrop-blur-md transition-colors hover:border-[#8ED4F7]/45 hover:text-white"
+            >
+              Replay Arrival
+            </button>
+          )}
         </div>
 
-        {justRegistered && !submitError && (
-          <div
-            role="status"
-            className="mb-4 rounded-2xl border border-[#4F8F2D]/40 bg-[#1B4D2E]/35 p-3.5 text-sm text-emerald-100 backdrop-blur-md"
-          >
-            Account created successfully. Please sign in with your credentials.
-          </div>
-        )}
-
-        {submitError && (
-          <div className="mb-4">
-            <ErrorMessage title="Login failed" message={submitError} />
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} noValidate className="space-y-4">
-          <Input
-            id="email"
-            label="Email"
-            type="email"
-            autoComplete="email"
-            placeholder="you@example.com"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            error={fieldErrors.email}
-            disabled={isSubmitting}
-            required
+        {/* Center/Right Floating Liquid Glass Login Panel */}
+        <div className="my-auto flex w-full items-center justify-center py-6 lg:justify-end">
+          <LoginPanel
+            email={email}
+            password={password}
+            rememberMe={rememberMe}
+            fieldErrors={fieldErrors}
+            submitError={submitError}
+            justRegistered={justRegistered}
+            isSubmitting={isSubmitting}
+            revealProgress={webglSupported ? revealProgress : 1}
+            onEmailChange={setEmail}
+            onPasswordChange={setPassword}
+            onRememberMeChange={setRememberMe}
+            onSubmit={handleSubmit}
           />
+        </div>
 
-          <Input
-            id="password"
-            label="Password"
-            type="password"
-            autoComplete="current-password"
-            placeholder="Enter your password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            error={fieldErrors.password}
-            disabled={isSubmitting}
-            required
-          />
-
-          <Button
-            type="submit"
-            isLoading={isSubmitting}
-            className="mt-2 w-full"
-          >
-            {isSubmitting ? "Signing in..." : "Login"}
-          </Button>
-        </form>
-
-        <p className="mt-6 text-center text-sm text-slate-300/80">
-          Don&apos;t have an account?{" "}
-          <Link
-            href="/register"
-            className="font-medium text-[#8ED4F7] underline decoration-[#58B0E6]/45 underline-offset-4 transition-colors hover:text-[#D4F0FF]"
-          >
-            Create one
-          </Link>
-        </p>
+        {/* Bottom subtle caption */}
+        <div className="hidden items-center justify-between text-xs text-[#8ED4F7]/65 sm:flex">
+          <span>Move cursor to explore the 3D scene</span>
+          <span>CommonGround · AI Project Alignment</span>
+        </div>
       </div>
     </main>
   );

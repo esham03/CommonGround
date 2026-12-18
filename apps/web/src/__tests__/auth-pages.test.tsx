@@ -62,7 +62,7 @@ describe("Authentication flows", () => {
       </AuthProvider>
     );
 
-    const submit = await screen.findByRole("button", { name: /login/i });
+    const submit = await screen.findByRole("button", { name: /sign in/i });
     fireEvent.click(submit);
 
     expect(await screen.findByText("Email is required.")).toBeInTheDocument();
@@ -87,7 +87,7 @@ describe("Authentication flows", () => {
     fireEvent.change(screen.getByLabelText(/password/i), {
       target: { value: "wrongpass" },
     });
-    fireEvent.click(screen.getByRole("button", { name: /login/i }));
+    fireEvent.click(screen.getByRole("button", { name: /sign in/i }));
 
     expect(await screen.findByText("Invalid email or password")).toBeInTheDocument();
   });
@@ -116,7 +116,7 @@ describe("Authentication flows", () => {
     fireEvent.change(screen.getByLabelText(/password/i), {
       target: { value: "Password123!" },
     });
-    fireEvent.click(screen.getByRole("button", { name: /login/i }));
+    fireEvent.click(screen.getByRole("button", { name: /sign in/i }));
 
     await waitFor(() => {
       expect(replaceMock).toHaveBeenCalledWith("/dashboard");
