@@ -28,7 +28,7 @@ function SceneContent({
   onRevealProgress,
 }: SceneContentProps) {
   const actorGroupRef = useRef<THREE.Group>(null);
-  const shardRef = useRef<THREE.Mesh>(null);
+  const portalRingRef = useRef<THREE.Mesh>(null);
   const elapsedRef = useRef(0);
   const lastEpochRef = useRef(timelineEpoch);
   const lastPhaseRef = useRef<ArrivalScenePhase>("arrival");
@@ -58,8 +58,7 @@ function SceneContent({
       onPhaseChange(currentPhase);
     }
 
-    // Scene 1: Scooter + rider arrive from left (-7.5 -> -1.35)
-    let scooterX = -1.35;
+    let scooterX = -1.25;
     let currentWheelSpin = 0;
     let currentKickstand = 0;
     let currentBagOpen = 0;
@@ -67,14 +66,14 @@ function SceneContent({
 
     if (t < SCENE_DURATIONS.ARRIVAL_END) {
       const p = easeOutCubic(t / SCENE_DURATIONS.ARRIVAL_END);
-      scooterX = -7.5 + p * 6.15;
+      scooterX = -6.8 + p * 5.55;
       currentWheelSpin = p * 18;
       currentPhaseProgress = p;
     } else if (t < SCENE_DURATIONS.PARKING_END) {
       const p =
         (t - SCENE_DURATIONS.ARRIVAL_END) /
         (SCENE_DURATIONS.PARKING_END - SCENE_DURATIONS.ARRIVAL_END);
-      scooterX = -1.35;
+      scooterX = -1.25;
       currentWheelSpin = 18;
       currentKickstand = Math.min(1, p * 1.35);
       currentPhaseProgress = p;
@@ -82,14 +81,14 @@ function SceneContent({
       const p =
         (t - SCENE_DURATIONS.PARKING_END) /
         (SCENE_DURATIONS.REVEAL_END - SCENE_DURATIONS.PARKING_END);
-      scooterX = -1.35;
+      scooterX = -1.25;
       currentWheelSpin = 18;
       currentKickstand = 1;
       currentBagOpen = Math.sin(Math.min(1, p * 1.2) * Math.PI * 0.5);
       currentPhaseProgress = p;
       onRevealProgress(easeOutCubic(p));
     } else {
-      scooterX = -1.35;
+      scooterX = -1.25;
       currentWheelSpin = 18;
       currentKickstand = 1;
       currentBagOpen = 1;
@@ -101,29 +100,24 @@ function SceneContent({
       actorGroupRef.current.position.x = scooterX;
     }
 
-    // Floating 3D glass shard emerges from side bag and glides toward the right login panel
-    if (shardRef.current) {
+    // Subtle glowing energy ring pulse during Scene 3 reveal (no flat grey box)
+    if (portalRingRef.current) {
       if (t >= SCENE_DURATIONS.PARKING_END && t < SCENE_DURATIONS.REVEAL_END) {
         const p = easeOutCubic(
           (t - SCENE_DURATIONS.PARKING_END) /
             (SCENE_DURATIONS.REVEAL_END - SCENE_DURATIONS.PARKING_END)
         );
-        shardRef.current.visible = true;
-        shardRef.current.position.set(
-          -1.8 + p * 3.1,
-          0.65 + Math.sin(p * Math.PI) * 0.65,
-          0.25 + p * 0.9
-        );
-        shardRef.current.rotation.y = (1 - p) * Math.PI * 0.65;
-        shardRef.current.scale.setScalar(0.35 + p * 0.65);
+        portalRingRef.current.visible = true;
+        portalRingRef.current.position.set(-1.55 + p * 2.2, 0.72 + Math.sin(p * Math.PI) * 0.45, 0.35);
+        portalRingRef.current.scale.setScalar(0.25 + Math.sin(p * Math.PI) * 0.75);
       } else {
-        shardRef.current.visible = false;
+        portalRingRef.current.visible = false;
       }
     }
 
-    // Mouse-responsive subtle camera parallax
-    const targetCamX = 0.55 + state.pointer.x * 0.35;
-    const targetCamY = 1.75 + state.pointer.y * 0.18;
+    // Mouse-responsive camera parallax framed tightly on scooter + rider + right panel
+    const targetCamX = 0.25 + state.pointer.x * 0.28;
+    const targetCamY = 1.48 + state.pointer.y * 0.14;
     state.camera.position.x = THREE.MathUtils.lerp(
       state.camera.position.x,
       targetCamX,
@@ -134,7 +128,7 @@ function SceneContent({
       targetCamY,
       0.04
     );
-    state.camera.lookAt(0.25, 0.95, 0);
+    state.camera.lookAt(0.15, 0.88, 0);
 
     setWheelSpin(currentWheelSpin);
     setKickstandProgress(currentKickstand);
@@ -148,7 +142,7 @@ function SceneContent({
     <>
       <UrbanEnvironment3D />
 
-      <group ref={actorGroupRef} position={[-7.5, 0, 0]} rotation={[0, 0.12, 0]}>
+      <group ref={actorGroupRef} position={[-6.8, 0, 0]} rotation={[0, 0.16, 0]}>
         <Scooter3D
           wheelSpin={wheelSpin}
           kickstandProgress={kickstandProgress}
@@ -162,18 +156,15 @@ function SceneContent({
         />
       </group>
 
-      {/* 3D Glass Card Shard emerging during Scene 3 */}
-      <mesh ref={shardRef} visible={false}>
-        <boxGeometry args={[1.2, 1.55, 0.04]} />
-        <meshPhysicalMaterial
+      {/* Soft glowing energy ring during Scene 3 reveal */}
+      <mesh ref={portalRingRef} visible={false}>
+        <torusGeometry args={[0.35, 0.02, 16, 48]} />
+        <meshStandardMaterial
           color="#D4F0FF"
           emissive="#58B0E6"
-          emissiveIntensity={0.45}
+          emissiveIntensity={2.2}
           transparent
-          opacity={0.42}
-          roughness={0.1}
-          metalness={0.1}
-          transmission={0.6}
+          opacity={0.75}
         />
       </mesh>
     </>
@@ -195,7 +186,7 @@ export function ScooterArrivalCanvas({
     <Canvas
       shadows
       dpr={[1, 2]}
-      camera={{ position: [0.55, 1.75, 6.2], fov: 40 }}
+      camera={{ position: [0.25, 1.48, 5.1], fov: 37 }}
       className="h-full w-full"
     >
       <SceneContent

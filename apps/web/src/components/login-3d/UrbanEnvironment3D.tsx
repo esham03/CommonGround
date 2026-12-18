@@ -1,40 +1,41 @@
 "use client";
 
 import React from "react";
-import { MeshReflectorMaterial } from "@react-three/drei";
+import { ContactShadows, MeshReflectorMaterial } from "@react-three/drei";
 
-interface BuildingSpec {
+interface PlazaBuilding {
   x: number;
   z: number;
   width: number;
   height: number;
   depth: number;
-  accent: string;
+  glow: string;
 }
 
-const BUILDINGS: BuildingSpec[] = [
-  { x: -9.5, z: -8.5, width: 3.2, height: 8.5, depth: 3.0, accent: "#58B0E6" },
-  { x: -5.5, z: -9.5, width: 2.8, height: 11.2, depth: 3.2, accent: "#8ED4F7" },
-  { x: -1.8, z: -10.2, width: 3.6, height: 9.4, depth: 3.4, accent: "#E11D48" },
-  { x: 2.4, z: -9.6, width: 3.0, height: 12.0, depth: 3.0, accent: "#58B0E6" },
-  { x: 6.2, z: -8.8, width: 3.4, height: 8.8, depth: 3.2, accent: "#4F8F2D" },
-  { x: 10.0, z: -9.4, width: 3.2, height: 10.5, depth: 3.0, accent: "#8ED4F7" },
+const BUILDINGS: PlazaBuilding[] = [
+  { x: -8.5, z: -7.5, width: 3.4, height: 7.5, depth: 3.0, glow: "#58B0E6" },
+  { x: -4.4, z: -8.5, width: 3.2, height: 10.5, depth: 3.4, glow: "#8ED4F7" },
+  { x: -0.4, z: -9.2, width: 3.8, height: 8.8, depth: 3.2, glow: "#E11D48" },
+  { x: 3.8, z: -8.4, width: 3.2, height: 11.2, depth: 3.2, glow: "#58B0E6" },
+  { x: 7.6, z: -7.8, width: 3.6, height: 8.2, depth: 3.0, glow: "#4F8F2D" },
 ];
 
 export function UrbanEnvironment3D() {
   return (
     <group>
-      <color attach="background" args={["#060b10"]} />
-      <fog attach="fog" args={["#060b10", 8, 24]} />
+      {/* Rich twilight sky & soft horizon fog */}
+      <color attach="background" args={["#0b1624"]} />
+      <fog attach="fog" args={["#0b1624", 9, 25]} />
 
-      {/* Evening ambient & cinematic rim lighting */}
-      <ambientLight intensity={0.42} color="#8ED4F7" />
-      <hemisphereLight args={["#58B0E6", "#1B4D2E", 0.55]} />
+      {/* Studio-grade 3-point + twilight hemisphere lighting */}
+      <ambientLight intensity={0.85} color="#D4F0FF" />
+      <hemisphereLight args={["#8ED4F7", "#1B4D2E", 1.1]} />
 
+      {/* Warm-cool key light from front-left so scooter & rider pop clearly */}
       <directionalLight
-        position={[4.5, 7.5, 5.5]}
-        intensity={1.65}
-        color="#D4F0FF"
+        position={[-3.5, 6.5, 6.5]}
+        intensity={2.4}
+        color="#ffffff"
         castShadow
         shadow-mapSize-width={1024}
         shadow-mapSize-height={1024}
@@ -46,112 +47,113 @@ export function UrbanEnvironment3D() {
         shadow-camera-bottom={-3}
       />
 
-      {/* Crimson & sky-blue neon rim lights */}
-      <pointLight position={[-4.5, 2.8, -2.5]} intensity={4.5} distance={12} color="#58B0E6" />
-      <pointLight position={[3.8, 2.4, -2.2]} intensity={3.8} distance={11} color="#E11D48" />
-      <pointLight position={[0.0, 2.2, 3.0]} intensity={1.8} distance={9} color="#8ED4F7" />
+      {/* Rim / back lights for cinematic edge separation */}
+      <directionalLight position={[4.0, 4.0, -4.0]} intensity={1.6} color="#58B0E6" />
+      <pointLight position={[-2.2, 2.6, 2.8]} intensity={3.2} distance={10} color="#D4F0FF" />
+      <pointLight position={[2.8, 2.2, -1.8]} intensity={3.5} distance={11} color="#E11D48" />
 
-      {/* Reflective wet-evening street */}
+      {/* Soft horizon glow backdrop */}
+      <mesh position={[0, 2.6, -12]}>
+        <planeGeometry args={[36, 10]} />
+        <meshBasicMaterial color="#10253a" transparent opacity={0.65} />
+      </mesh>
+
+      {/* Reflective wet-asphalt street */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
-        <planeGeometry args={[40, 28]} />
+        <planeGeometry args={[42, 28]} />
         <MeshReflectorMaterial
-          blur={[260, 80]}
+          blur={[300, 90]}
           resolution={512}
-          mixBlur={0.9}
-          mixStrength={32}
-          roughness={0.35}
-          depthScale={1.1}
+          mixBlur={0.95}
+          mixStrength={24}
+          roughness={0.42}
+          depthScale={1.0}
           minDepthThreshold={0.4}
           maxDepthThreshold={1.4}
-          color="#081018"
-          metalness={0.65}
-          mirror={0.45}
+          color="#101b28"
+          metalness={0.55}
+          mirror={0.4}
         />
       </mesh>
 
-      {/* Subtle glowing lane markings */}
-      {[-6, -3, 0, 3, 6].map((x) => (
-        <mesh key={x} position={[x, 0.006, 0.8]} rotation={[-Math.PI / 2, 0, 0]}>
-          <planeGeometry args={[1.4, 0.06]} />
+      {/* Soft ground contact shadows */}
+      <ContactShadows
+        position={[0, 0.005, 0]}
+        opacity={0.55}
+        scale={16}
+        blur={2.2}
+        far={3}
+        color="#04080e"
+      />
+
+      {/* Subtle street lane dashes */}
+      {[-5.5, -2.5, 0.5, 3.5].map((x) => (
+        <mesh key={x} position={[x, 0.007, 0.95]} rotation={[-Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[1.2, 0.05]} />
           <meshStandardMaterial
-            color="#8ED4F7"
+            color="#D4F0FF"
             emissive="#58B0E6"
-            emissiveIntensity={0.45}
+            emissiveIntensity={0.35}
             transparent
-            opacity={0.45}
+            opacity={0.35}
           />
         </mesh>
       ))}
 
-      {/* Sidewalk curb */}
-      <mesh position={[0, 0.06, -2.6]} receiveShadow>
-        <boxGeometry args={[36, 0.12, 2.8]} />
-        <meshStandardMaterial color="#0b1520" roughness={0.75} metalness={0.2} />
-      </mesh>
-      <mesh position={[0, 0.125, -1.21]}>
-        <boxGeometry args={[36, 0.015, 0.04]} />
-        <meshStandardMaterial
-          color="#58B0E6"
-          emissive="#58B0E6"
-          emissiveIntensity={0.7}
-        />
+      {/* Raised stone sidewalk */}
+      <mesh position={[0, 0.07, -2.5]} receiveShadow>
+        <boxGeometry args={[36, 0.14, 2.8]} />
+        <meshStandardMaterial color="#162434" roughness={0.8} metalness={0.15} />
       </mesh>
 
-      {/* Modern architectural skyline silhouettes */}
+      {/* Modern glass-and-concrete buildings */}
       {BUILDINGS.map((b, idx) => (
         <group key={idx} position={[b.x, b.height / 2, b.z]}>
           <mesh castShadow receiveShadow>
             <boxGeometry args={[b.width, b.height, b.depth]} />
-            <meshStandardMaterial
-              color="#0a131d"
-              roughness={0.6}
-              metalness={0.35}
+            <meshStandardMaterial color="#132131" roughness={0.55} metalness={0.35} />
+          </mesh>
+          {/* Soft architectural glass facade */}
+          <mesh position={[0, 0.2, b.depth / 2 + 0.02]}>
+            <planeGeometry args={[b.width * 0.78, b.height * 0.82]} />
+            <meshPhysicalMaterial
+              color="#1b3248"
+              emissive={b.glow}
+              emissiveIntensity={0.16}
+              roughness={0.2}
+              metalness={0.6}
+              transparent
+              opacity={0.85}
             />
           </mesh>
-          {/* Glowing vertical architectural strip */}
-          <mesh position={[b.width * 0.35, 0, b.depth / 2 + 0.02]}>
-            <planeGeometry args={[0.08, b.height * 0.78]} />
-            <meshStandardMaterial
-              color={b.accent}
-              emissive={b.accent}
-              emissiveIntensity={1.4}
-            />
-          </mesh>
-          {/* Horizontal window bands */}
-          {[-1.5, 0, 1.5, 3].map((wy) => (
-            <mesh key={wy} position={[0, wy, b.depth / 2 + 0.015]}>
-              <planeGeometry args={[b.width * 0.65, 0.1]} />
-              <meshStandardMaterial
-                color="#D4F0FF"
-                emissive={b.accent}
-                emissiveIntensity={0.55}
-                transparent
-                opacity={0.5}
-              />
-            </mesh>
-          ))}
         </group>
       ))}
 
-      {/* Streetlamps */}
-      {[-4.2, 2.8].map((lx, idx) => (
-        <group key={idx} position={[lx, 0, -1.6]}>
-          <mesh position={[0, 1.8, 0]} castShadow>
-            <cylinderGeometry args={[0.035, 0.05, 3.6, 12]} />
-            <meshStandardMaterial color="#182635" metalness={0.8} roughness={0.25} />
+      {/* Modern curved streetlamps with warm-ice light pools */}
+      {[-3.6, 2.2].map((lx, idx) => (
+        <group key={idx} position={[lx, 0, -1.5]}>
+          <mesh position={[0, 1.9, 0]} castShadow>
+            <cylinderGeometry args={[0.04, 0.055, 3.8, 16]} />
+            <meshStandardMaterial color="#334155" metalness={0.85} roughness={0.25} />
           </mesh>
-          <mesh position={[0, 3.6, 0.35]}>
-            <boxGeometry args={[0.12, 0.06, 0.8]} />
-            <meshStandardMaterial color="#182635" metalness={0.8} roughness={0.25} />
+          <mesh position={[0, 3.8, 0.35]} rotation={[0.15, 0, 0]}>
+            <capsuleGeometry args={[0.04, 0.65, 8, 12]} />
+            <meshStandardMaterial color="#334155" metalness={0.85} roughness={0.25} />
           </mesh>
-          <mesh position={[0, 3.55, 0.68]}>
-            <boxGeometry args={[0.16, 0.03, 0.24]} />
+          <mesh position={[0, 3.74, 0.68]}>
+            <sphereGeometry args={[0.09, 16, 16]} />
             <meshStandardMaterial
               color="#D4F0FF"
-              emissive={idx === 0 ? "#58B0E6" : "#8ED4F7"}
-              emissiveIntensity={2.5}
+              emissive="#8ED4F7"
+              emissiveIntensity={2.6}
             />
           </mesh>
+          <pointLight
+            position={[0, 3.4, 0.7]}
+            intensity={4.5}
+            distance={8}
+            color="#D4F0FF"
+          />
         </group>
       ))}
     </group>
