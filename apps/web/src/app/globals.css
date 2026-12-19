@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  --background: #060b10;
+  --foreground: #d4f0ff;
+  --font-inter: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+
+  /* Custom Liquid Glass Palette */
+  --palette-crimson-deep: #8B0022;
+  --palette-crimson: #E11D48;
+  --palette-sky: #58B0E6;
+  --palette-ice: #8ED4F7;
+  --palette-ice-light: #D4F0FF;
+  --palette-forest: #4F8F2D;
+  --palette-pine: #1B4D2E;
+
+  --glass-bg: rgba(212, 240, 255, 0.055);
+  --glass-bg-elevated: rgba(212, 240, 255, 0.10);
+  --glass-border: rgba(212, 240, 255, 0.14);
+  --glass-border-hover: rgba(142, 212, 247, 0.30);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.03);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: #f8fafc;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+.liquid-canvas {
+  background:
+    radial-gradient(ellipse 75% 50% at 18% -5%, rgba(88, 176, 230, 0.20), transparent 60%),
+    radial-gradient(ellipse 65% 48% at 86% 12%, rgba(225, 29, 72, 0.16), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 50% 105%, rgba(27, 77, 46, 0.26), transparent 65%),
+    linear-gradient(180deg, #060b10 0%, #081118 55%, #060d12 100%);
+}
+
+.glass-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(212, 240, 255, 0.08) 0%,
+    rgba(212, 240, 255, 0.035) 100%
+  );
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(212, 240, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgba(212, 240, 255, 0.18),
+    0 20px 50px -15px rgba(2, 8, 15, 0.75);
+}
+
+.glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(212, 240, 255, 0.075) 0%,
+    rgba(212, 240, 255, 0.025) 100%
+  );
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(212, 240, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 0 rgba(212, 240, 255, 0.14),
+    0 12px 32px -12px rgba(2, 8, 15, 0.68);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    background 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.glass-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(142, 212, 247, 0.32);
+  background: linear-gradient(
+    145deg,
+    rgba(212, 240, 255, 0.11) 0%,
+    rgba(88, 176, 230, 0.05) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 0 rgba(212, 240, 255, 0.24),
+    0 20px 44px -14px rgba(88, 176, 230, 0.22);
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float-slow {
+  animation: floatSlow 8s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up,
+  .animate-float-slow,
+  .animate-pulse-glow {
+    animation: none;
+  }
+}
